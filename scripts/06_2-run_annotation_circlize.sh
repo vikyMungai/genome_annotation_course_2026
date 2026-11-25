@@ -7,7 +7,7 @@
 #SBATCH --mem=20G
 #SBATCH --time=01:00:00
 #SBATCH --account=class-sbl-30004-ws-2026
-#SBATCH --reservation=class-sbl-30004-2026-10-21
+#SBATCH --reservation=class-sbl-30004-2026-11-11
 #SBATCH --mail-user=vittoria.mungai@students.unibe.ch
 #SBATCH --mail-type=start,fail,end
 #SBATCH --output=/data/users/vmungai/genome_annotation_course_2026/logs/%x_%j.out

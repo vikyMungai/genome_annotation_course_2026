@@ -22,12 +22,13 @@ plot_riparian(
     "my_accession_vs_TAIR10.pdf"
   )
 )
-'''
-# TODO: update YOUR_SCAFFOLD
+
+
 # Improve scaffold order and display orientation
 flips <- data.frame(
   genome = focal_genome,
-  chr = "YOUR_SCAFFOLD"
+  chr = c("contig_180","contig_178","contig_165", "contig_147", "contig_146", "contig_138", 
+  "contig_114", "contig_110", "contig_109", "contig_106", "contig_89", "contig_87", "contig_47")
 )
 
 # Compare your accession with TAIR10, correcting scaffold orientation
@@ -46,6 +47,7 @@ plot_riparian(
   )
 )
 
+
 # Show all five genomes
 
 plot_riparian(
@@ -61,4 +63,3 @@ plot_riparian(
     "all_genomes_TAIR10.pdf"
   )
 )
-'''

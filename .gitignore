@@ -1,6 +1,19 @@
 /data
-/output
+/output/*
 /logs
 notes.md
-/busco_proteins
-/busco_downloads
+busco_proteins
+busco_downloads
+fill_excel_table.md
+
+# EDTA
+!/output/EDTA/
+/output/EDTA/*
+!/output/EDTA/assembly.fasta.mod.EDTA.TEanno.sum
+
+# pan-genome comparison 
+!/output/comparisons/
+/output/comparisons/*
+!/output/comparisons/gene_space/
+/output/comparisons/gene_space/*
+!output/comparisons/gene_space/process_pangenome/

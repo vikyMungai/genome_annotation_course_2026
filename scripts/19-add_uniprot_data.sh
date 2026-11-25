@@ -7,7 +7,7 @@
 #SBATCH --mem=8G
 #SBATCH --time=03:00:00
 #SBATCH --account=class-sbl-30004-ws-2026
-#SBATCH --reservation=class-sbl-30004-2026-11-04
+#SBATCH --reservation=class-sbl-30004-2026-11-11
 #SBATCH --mail-type=start,fail,end
 #SBATCH --output=/data/users/vmungai/genome_annotation_course_2026/logs/%x_%j.out
 #SBATCH --error=/data/users/vmungai/genome_annotation_course_2026/logs/%x_%j.err
@@ -27,10 +27,13 @@ CONTAINER="${COURSEDIR}/containers/MAKER_3.01.03.sif"
 module load BLAST+/2.15.0-gompi-2021a
 
 # input file 
+
 GENES="${WORKDIR}/output/filter_gff/filtered.genes.renamed.gff3"
 
+INPUT_DIR="${WORKDIR}/output/filter_gff"
+INPUT_DIR_BLAST="${WORKDIR}/output/comparisons/blast"
 PROTEINS_FASTA="${INPUT_DIR}/assembly.all.maker.proteins.renamed.filtered.fasta"
-UNIPROT_FASTA="${COURSEDIR}/data/uniprot_viridiplantae_reviewed.fa"
+UNIPROT_FASTA="${COURSEDIR}/data/uniprot_renamed/uniprot_viridiplantae_reviewed.fa"
 
 # outdir 
 OUTDIR="${WORKDIR}/output/comparisons/uniprot"
@@ -42,11 +45,11 @@ create_dir "$TEMP_DIR"
 apptainer exec --cleanenv --env TMPDIR="/tmp" \
     --bind /data --bind "$WORKDIR" --bind "${TEMP_DIR}:/tmp" \
     --pwd "$OUTDIR" "$CONTAINER" \
-    maker_functional_fasta "$UNIPROT_FASTA" "$OUTDIR/blastp_uniprot.besthits.tsv" "$PROTEINS_FASTA" \
-    > "$OUTDIR/maker_proteins.filtered.Uniprot.fasta"
+    maker_functional_fasta "$UNIPROT_FASTA" "${INPUT_DIR_BLAST}/blastp_uniprot.besthits.tsv" "$PROTEINS_FASTA" \
+    > "${OUTDIR}/maker_proteins.filtered.Uniprot.fasta"
 
 apptainer exec --cleanenv --env TMPDIR="/tmp" \
     --bind /data --bind "$WORKDIR" --bind "${TEMP_DIR}:/tmp" \
     --pwd "$OUTDIR" "$CONTAINER" \
-    maker_functional_fasta "$UNIPROT_FASTA" "$OUTDIR/blastp_uniprot.besthits.tsv" "$GENES" \
-    > "$OUTDIR/maker_genes.filtered.Uniprot.gff3"
+    maker_functional_fasta "$UNIPROT_FASTA" "${INPUT_DIR_BLAST}/blastp_uniprot.besthits.tsv" "$GENES" \
+    > "${OUTDIR}/maker_genes.filtered.Uniprot.gff3"
