@@ -165,6 +165,7 @@ Create dotplots to inspect conserved gene order and possible structural rearrang
 relicts of past whole genome duplication events).
 
 The script was run a second time to improve the scaffold order and display orientation. 
+**Output directory**: `output/comparisons/gene_space/processed_riparian`
 
 ### Author 
 Vittoria Mungai 

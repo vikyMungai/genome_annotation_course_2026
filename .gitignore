@@ -17,3 +17,14 @@ fill_excel_table.md
 !/output/comparisons/gene_space/
 /output/comparisons/gene_space/*
 !output/comparisons/gene_space/process_pangenome/
+
+# dotplots 
+!/output/comparisons/gene_space/dotplots/
+/output/comparisons/gene_space/dotplots/*
+!/output/comparisons/gene_space/dotplots/TAIR10_vs_Ice_1.rawHits.pdf
+!/output/comparisons/gene_space/dotplots/TAIR10_vs_Ice_1.syntenicHits.pdf
+
+# visualise gene_space 
+!output/comparisons/gene_space/processed_riparian
+
+
