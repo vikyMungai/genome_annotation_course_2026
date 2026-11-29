@@ -18,7 +18,7 @@ COURSEDIR="/data/courses/genome_annotation_resources/2026"
 
 CONTAINER="${COURSEDIR}/containers/Annotation_analysis_R4.4.sif"
 
-RSCRIPT_FILE="${WORKDIR}/scripts/R_scripts/06_2-annotation_circlize.R"
+RSCRIPT_FILE="${WORKDIR}/scripts/R_scripts/06_1-annotation_circlize.R"
 
 GFF3_FILE="${WORKDIR}/output/EDTA/assembly.fasta.mod.EDTA.TEanno.gff3"
 
